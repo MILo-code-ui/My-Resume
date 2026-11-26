@@ -3,877 +3,1042 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Minh Long's interactive developer portfolio and playable projects.">
-<title>Minh Long | Developer Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Long | Developer Portfolio</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
 
 <style>
-:root{
- --bg:#080b14;--surface:#111827;--surface2:#1a2438;
- --text:#f4f6ff;--muted:#9aa8bd;--accent:#927cff;
- --cyan:#35dec9;--border:#29354b;--good:#39d98a;--bad:#ff647c;
+:root {
+  --bg:#0b0e17;
+  --panel:#151a27;
+  --text:#eef2ff;
+  --muted:#98a4ba;
+  --accent:#65e4bc;
+  --border:#293348;
 }
-body.light{
- --bg:#f3f5fc;--surface:#fff;--surface2:#e9edf7;
- --text:#171c2c;--muted:#647087;--accent:#6654df;
- --cyan:#078e82;--border:#d7deec;
+.light {
+  --bg:#f2f5fb;
+  --panel:#fff;
+  --text:#152033;
+  --muted:#65748b;
+  --accent:#087f68;
+  --border:#dce3ee;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
- background:var(--bg);color:var(--text);
- font-family:Inter,Arial,sans-serif;line-height:1.6;
- transition:.25s;
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+  transition:.2s;
 }
-button,input,select{font:inherit}
-button{cursor:pointer}
-a{color:inherit;text-decoration:none}
-header{
- position:sticky;top:0;z-index:20;
- background:var(--bg);border-bottom:1px solid var(--border);
+button,input,select {font:inherit}
+button {
+  cursor:pointer;
+  border:1px solid var(--border);
+  background:var(--panel);
+  color:var(--text);
+  padding:10px 15px;
+  border-radius:10px;
+  transition:.2s;
 }
-.nav{
- max-width:1150px;margin:auto;padding:14px 22px;
- display:flex;align-items:center;justify-content:space-between;gap:15px;
+button:hover {border-color:var(--accent)}
+a {color:var(--accent)}
+header {
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:var(--bg);
+  border-bottom:1px solid var(--border);
+  padding:14px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
 }
-.logo{font-weight:900;font-size:22px}
-.logo span{color:var(--accent)}
-nav{display:flex;gap:19px;align-items:center}
-nav a{color:var(--muted);font-size:13px}
-nav a:hover{color:var(--accent)}
-.container{max-width:1100px;margin:auto;padding:0 22px}
-.theme,.sound{
- background:var(--surface2);border:1px solid var(--border);
- color:var(--text);padding:9px 12px;border-radius:9px;
+.logo {font-size:21px;font-weight:800;color:var(--accent)}
+nav {display:flex;gap:15px;flex-wrap:wrap}
+nav a {text-decoration:none;color:var(--text)}
+main {max-width:1200px;margin:auto;padding:30px 20px}
+section {margin:55px 0}
+.hero {
+  min-height:340px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:16px;
 }
-.hero{
- min-height:560px;display:flex;align-items:center;
- position:relative;overflow:hidden;
+.hero h1 {font-size:clamp(35px,6vw,65px);margin:0}
+.hero h1 span {color:var(--accent)}
+.hero p {color:var(--muted);max-width:700px;line-height:1.7}
+.tag {
+  display:inline-block;
+  border:1px solid var(--border);
+  padding:6px 10px;
+  border-radius:20px;
+  margin:3px;
+  font-size:13px;
+  color:var(--muted);
 }
-.hero:before{
- content:"";position:absolute;width:420px;height:420px;
- right:5%;top:15%;border-radius:50%;
- background:radial-gradient(circle,#927cff30,transparent 70%);
- pointer-events:none;
+.panel {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:20px;
 }
-.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:3px;font-weight:800}
-h1{font-size:clamp(43px,8vw,76px);line-height:1.07;letter-spacing:-3px;margin:20px 0}
-.gradient{
- background:linear-gradient(100deg,var(--accent),var(--cyan));
- -webkit-background-clip:text;color:transparent;
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:18px;
 }
-.hero p{max-width:650px;color:var(--muted);font-size:17px}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.btn{
- display:inline-flex;align-items:center;justify-content:center;
- padding:11px 17px;border-radius:10px;
- border:1px solid var(--border);background:var(--surface);
- color:var(--text);font-weight:700;transition:.2s;
+.project {display:flex;flex-direction:column;gap:12px}
+.project button {margin-top:auto}
+h2 {font-size:28px}
+.muted {color:var(--muted);line-height:1.6}
+.controls {display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+input,select {
+  background:var(--bg);
+  color:var(--text);
+  border:1px solid var(--border);
+  padding:10px;
+  border-radius:10px;
 }
-.btn:hover{transform:translateY(-3px);border-color:var(--accent)}
-.btn.primary{background:var(--accent);color:white;border-color:var(--accent)}
-section{padding:68px 0}
-.heading{margin-bottom:27px}
-.heading h2{font-size:34px;letter-spacing:-1px}
-.heading p{color:var(--muted);margin-top:5px}
-.grid2{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
-.panel,.project,.skill,.gamebox{
- background:var(--surface);border:1px solid var(--border);
- border-radius:17px;padding:23px;
+.demo {margin-top:20px;display:none}
+.demo.active {display:block}
+footer {text-align:center;padding:30px;color:var(--muted)}
+canvas {
+  display:block;
+  width:100%;
+  max-width:500px;
+  margin:auto;
+  background:#101827;
+  border-radius:12px;
+  border:1px solid var(--border);
 }
-.panel p,.project p,.skill p{color:var(--muted)}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stat{background:var(--surface2);padding:16px;border-radius:12px}
-.stat strong{display:block;font-size:25px;color:var(--accent)}
-.stat span{font-size:12px;color:var(--muted)}
-.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.skill h3{margin-bottom:10px}
-.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
-.tag{font-size:11px;color:var(--muted);background:var(--surface2);
- padding:5px 9px;border-radius:7px;border:1px solid var(--border)}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
-.toolbar input{
- flex:1;min-width:180px;padding:11px;border-radius:9px;
- background:var(--surface);color:var(--text);border:1px solid var(--border)
+.game-info{text-align:center;margin:12px}
+.status {
+  padding:12px;
+  background:var(--bg);
+  border-radius:10px;
+  margin:12px 0;
 }
-.filter{
- padding:9px 12px;border:1px solid var(--border);
- background:var(--surface2);color:var(--text);border-radius:9px
+.toast {
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:var(--panel);
+  border:1px solid var(--accent);
+  padding:14px;
+  border-radius:12px;
+  display:none;
+  z-index:99;
 }
-.filter.active{background:var(--accent);color:white}
-.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
-.project{display:flex;flex-direction:column;transition:.2s}
-.project:hover{transform:translateY(-4px);border-color:var(--accent)}
-.project-icon{font-size:31px;margin-bottom:8px}
-.project h3{font-size:20px}
-.project p{font-size:14px;margin:8px 0;flex:1}
-.project-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
-.small{
- background:var(--surface2);color:var(--text);
- border:1px solid var(--border);padding:8px 11px;
- border-radius:8px;font-size:12px;
+
+/* FIXED CHESS BOARD */
+.chess-layout {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(230px,300px);
+  gap:20px;
+  align-items:start;
 }
-.small:hover{border-color:var(--accent)}
-.playarea{background:var(--surface);border:1px solid var(--border);
- border-radius:18px;padding:20px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.tabs button{
- border:1px solid var(--border);background:var(--surface2);
- color:var(--text);padding:9px 12px;border-radius:9px;
+.board-wrap {
+  width:100%;
+  max-width:640px;
+  margin:auto;
 }
-.tabs button.active{background:var(--accent);color:white}
-.game{display:none}
-.game.active{display:block}
-.game h3{font-size:22px;margin-bottom:5px}
-.muted{color:var(--muted);font-size:13px}
-.controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.control{
- padding:9px 13px;border-radius:9px;background:var(--accent);
- color:white;border:0;font-weight:700;
+.board {
+  display:grid;
+  grid-template-columns:repeat(8,minmax(0,1fr));
+  grid-template-rows:repeat(8,minmax(0,1fr));
+  width:100%;
+  aspect-ratio:1/1;
+  overflow:hidden;
+  border:4px solid #252b3a;
+  border-radius:8px;
 }
-.control.alt{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
-select,input[type=number],input[type=text]{
- background:var(--surface2);color:var(--text);
- border:1px solid var(--border);padding:9px;border-radius:8px;
+.square {
+  position:relative;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-width:0;
+  min-height:0;
+  cursor:pointer;
+  user-select:none;
+  overflow:hidden;
 }
-.result{margin-top:12px;color:var(--cyan);min-height:25px}
-#mathQuestion{font-size:29px;font-weight:800;margin:15px 0}
-#quizQuestion{font-size:19px;font-weight:700;margin:14px 0}
-.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.quiz-options button{
- padding:12px;background:var(--surface2);color:var(--text);
- border:1px solid var(--border);border-radius:9px;text-align:left;
+.light-square {background:#e8edf3}
+.dark-square {background:#6b8c9c}
+.square.selected {background:#b9d65a!important}
+.square.move-target::after {
+  content:"";
+  width:28%;
+  height:28%;
+  border-radius:50%;
+  background:rgba(30,40,50,.4);
+  position:absolute;
 }
-.quiz-options button:hover{border-color:var(--accent)}
-#chessBoard{
- width:min(100%,440px);aspect-ratio:1;display:grid;
- grid-template-columns:repeat(8,1fr);border:3px solid var(--border);
- margin:15px 0;
+.square.capture-target::after {
+  content:"";
+  position:absolute;
+  inset:5%;
+  border:5px solid rgba(30,40,50,.45);
+  border-radius:50%;
 }
-.square{
- border:0;position:relative;display:grid;place-items:center;
- font-family:Arial,sans-serif;font-size:clamp(22px,5vw,43px);
+.piece {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  height:100%;
+  font-family:"Segoe UI Symbol","Noto Sans Symbols 2",serif;
+  font-size:clamp(20px,7vw,65px);
+  line-height:1;
+  z-index:2;
+  pointer-events:none;
 }
-.square.light{background:#e9dfc9;color:#172033}
-.square.dark{background:#72916f;color:#172033}
-.square.selected{box-shadow:inset 0 0 0 4px #927cff}
-.square.hint:after{
- content:"";width:22%;height:22%;border-radius:50%;
- background:#182c25aa;position:absolute;
+.white-piece {color:#fff;text-shadow:0 2px 3px #333}
+.black-piece {color:#20242a;text-shadow:0 1px 2px #fff}
+.board-label {
+  position:absolute;
+  font-size:10px;
+  font-weight:bold;
+  bottom:2px;
+  left:3px;
+  color:rgba(0,0,0,.65);
+  z-index:3;
+  pointer-events:none;
 }
-.chess-layout{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start}
-#moveHistory{
- max-height:260px;overflow:auto;background:var(--surface2);
- padding:12px;border-radius:10px;min-width:140px;font-size:13px;
+.history {
+  max-height:300px;
+  overflow:auto;
+  padding:10px;
+  background:var(--bg);
+  border-radius:10px;
 }
-canvas{
- display:block;max-width:100%;height:auto;
- background:#101c32;border:1px solid var(--border);
- border-radius:12px;margin:13px 0;
- touch-action:none;
+.history div {padding:5px;border-bottom:1px solid var(--border)}
+.calc {
+  max-width:330px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
 }
-.calculator{max-width:330px;background:var(--surface2);padding:14px;border-radius:13px}
-#calcDisplay{
- min-height:52px;background:var(--bg);padding:12px;
- border-radius:8px;text-align:right;font-size:23px;
- overflow-wrap:anywhere;margin-bottom:9px;
+.calc-display {
+  grid-column:1/5;
+  padding:18px;
+  background:var(--bg);
+  border-radius:12px;
+  text-align:right;
+  font-size:25px;
+  overflow:auto;
 }
-.calcgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
-.calcgrid button{
- padding:13px 4px;background:var(--surface);
- border:1px solid var(--border);color:var(--text);border-radius:8px;
+.calc button {font-size:20px}
+@media(max-width:850px) {
+  .chess-layout {grid-template-columns:1fr}
+  .board-wrap {max-width:min(100%,600px)}
 }
-.calcgrid button:hover{border-color:var(--accent)}
-#toast{
- position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
- background:var(--surface2);border:1px solid var(--border);
- padding:11px 17px;border-radius:10px;z-index:99;
- opacity:0;pointer-events:none;transition:.2s;
-}
-#toast.show{opacity:1}
-footer{text-align:center;padding:28px;color:var(--muted);border-top:1px solid var(--border)}
-@media(max-width:760px){
- nav{gap:9px;flex-wrap:wrap;justify-content:center}
- nav a{font-size:11px}
- .nav{flex-wrap:wrap}
- .grid2,.skills,.projects{grid-template-columns:1fr}
- .hero{min-height:490px}
-}
-@media(max-width:420px){
- .quiz-options{grid-template-columns:1fr}
- h1{letter-spacing:-2px}
+@media(max-width:500px) {
+  header {padding:12px}
+  main {padding:18px 12px}
+  .piece {font-size:clamp(20px,11vw,48px)}
+  nav {font-size:14px}
 }
 </style>
 </head>
 
 <body>
+
 <header>
- <div class="nav">
-  <div class="logo">MinhLong<span>.</span></div>
+  <div class="logo">LONG.DEV</div>
   <nav>
-   <a href="#about">About</a>
-   <a href="#skills">Skills</a>
-   <a href="#projects">Projects</a>
-   <a href="#play">Play</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#play">Play</a>
   </nav>
-  <div style="display:flex;gap:7px">
-   <button class="theme" id="themeBtn" aria-label="Toggle theme">☀️</button>
-   <button class="sound" id="soundBtn" aria-label="Toggle sound">🔊</button>
-  </div>
- </div>
+  <button onclick="toggleTheme()">☀️ / 🌙</button>
 </header>
 
 <main>
+
 <section class="hero">
- <div class="container">
-  <div class="eyebrow">DEVELOPER PORTFOLIO · 2026</div>
-  <h1>Ideas into<br><span class="gradient">interactive experiences.</span></h1>
+  <span class="tag">Developer Portfolio</span>
+  <h1>Building <span>interactive</span><br>digital projects.</h1>
   <p>
-   I'm Minh Long, a developer interested in Python, JavaScript,
-   interactive games, educational technology, and full-stack development.
-   Explore my projects and try the playable demonstrations.
+    A developer exploring programming, games, education,
+    logic and interactive web experiences.
   </p>
-  <div class="actions">
-   <a class="btn primary" href="#projects">Explore projects ↘</a>
-   <a class="btn" href="#play">Play games 🎮</a>
+  <div class="controls">
+    <button onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">
+      Explore Projects ↓
+    </button>
+    <button onclick="document.getElementById('play').scrollIntoView({behavior:'smooth'})">
+      Play Demos 🎮
+    </button>
   </div>
- </div>
 </section>
 
 <section id="about">
- <div class="container">
-  <div class="heading">
-   <div class="eyebrow">01 / INTRODUCTION</div>
-   <h2>About me</h2>
-   <p>Learning through building, experimenting, and improving.</p>
-  </div>
-  <div class="grid2">
-   <div class="panel">
-    <h3>Building real projects</h3>
-    <p>
-     I enjoy creating applications that combine programming logic,
-     user interfaces, and problem-solving. My interests include
-     educational platforms, chess, skill games, and web development.
-    </p><br>
-    <p>
-     My current focus is strengthening JavaScript and React,
-     learning full-stack architecture, and developing better
-     testing and debugging habits.
+  <h2>About</h2>
+  <div class="panel">
+    <p class="muted">
+      I enjoy creating interactive applications, games, learning platforms
+      and software that combines logic with user experience.
+      My projects involve Python, Pygame and web technologies.
     </p>
-   </div>
-   <div class="stats">
-    <div class="stat"><strong>7</strong><span>Projects</span></div>
-    <div class="stat"><strong>6</strong><span>Playable demos</span></div>
-    <div class="stat"><strong>12</strong><span>MathQuest grades</span></div>
-    <div class="stat"><strong>∞</strong><span>Ideas to build</span></div>
-   </div>
   </div>
- </div>
 </section>
 
 <section id="skills">
- <div class="container">
-  <div class="heading">
-   <div class="eyebrow">02 / TECHNOLOGIES</div>
-   <h2>Technical skills</h2>
-   <p>Tools used in projects and areas currently being studied.</p>
+  <h2>Technologies & Skills</h2>
+  <div class="panel">
+    <span class="tag">Python</span>
+    <span class="tag">Pygame</span>
+    <span class="tag">HTML</span>
+    <span class="tag">CSS</span>
+    <span class="tag">JavaScript</span>
+    <span class="tag">React — Learning</span>
+    <span class="tag">SQL — Learning</span>
+    <span class="tag">Game Development</span>
+    <span class="tag">Problem Solving</span>
+    <span class="tag">GitHub</span>
   </div>
-  <div class="skills">
-   <div class="skill">
-    <h3>🌐 Frontend</h3><p>Browser interfaces and interactive experiences.</p>
-    <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">React — learning</span></div>
-   </div>
-   <div class="skill">
-    <h3>⚙️ Programming</h3><p>Application logic, algorithms, and games.</p>
-    <div class="tags"><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">Pygame</span><span class="tag">Problem solving</span></div>
-   </div>
-   <div class="skill">
-    <h3>🗄️ Tools & data</h3><p>Exploring databases and development workflows.</p>
-    <div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Parse</span><span class="tag">SQL — learning</span></div>
-   </div>
-  </div>
- </div>
 </section>
 
 <section id="projects">
- <div class="container">
-  <div class="heading">
-   <div class="eyebrow">03 / SELECTED WORK</div>
-   <h2>Projects</h2><p>Explore the projects and launch their demonstrations.</p>
-  </div>
-  <div class="toolbar">
-   <input id="projectSearch" type="search" placeholder="Search projects...">
-   <button class="filter active" data-filter="all">All</button>
-   <button class="filter" data-filter="game">Games</button>
-   <button class="filter" data-filter="web">Web</button>
-   <button class="filter" data-filter="python">Python</button>
-  </div>
-  <div class="projects" id="projectList">
-   <article class="project" data-category="game python">
-    <div class="project-icon">🧮</div><h3>MathQuest</h3>
-    <p>Python/Pygame maths learning game for Grades 1–12, with five difficulty levels, timed questions, and streak tracking.</p>
-    <div class="tags"><span class="tag">Python</span><span class="tag">Pygame</span><span class="tag">Education</span></div>
-    <div class="project-actions"><button class="small launch" data-game="math">Play MathQuest ↗</button></div>
-   </article>
-   <article class="project" data-category="web">
-    <div class="project-icon">📚</div><h3>QuizSprint</h3>
-    <p>Educational quiz and classroom platform concept with student accounts, teacher quizzes, class codes, and leaderboards.</p>
-    <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Parse</span></div>
-    <div class="project-actions">
-     <button class="small launch" data-game="quiz">Try quiz demo ↗</button>
-     <a class="small" target="_blank" rel="noopener" href="https://milo-code-ui.github.io/QuizSprint-/">Open website ↗</a>
-    </div>
-   </article>
-   <article class="project" data-category="game python">
-    <div class="project-icon">♟️</div><h3>Python Chess</h3>
-    <p>Chess project exploring board representation, legal moves, check, checkmate, castling, and promotion.</p>
-    <div class="tags"><span class="tag">Python</span><span class="tag">Chess</span><span class="tag">Algorithms</span></div>
-    <div class="project-actions"><button class="small launch" data-game="chess">Play Chess ↗</button></div>
-   </article>
-   <article class="project" data-category="game python">
-    <div class="project-icon">🐦</div><h3>Flappy Bird</h3>
-    <p>Arcade game exploring movement, collision detection, scoring, and game states.</p>
-    <div class="tags"><span class="tag">Python</span><span class="tag">Pygame</span></div>
-    <div class="project-actions"><button class="small launch" data-game="flappy">Play Flappy Bird ↗</button></div>
-   </article>
-   <article class="project" data-category="game python">
-    <div class="project-icon">🏀</div><h3>Catch the Ball</h3>
-    <p>Arcade game with a player-controlled paddle, falling objects, score tracking, and game-over logic.</p>
-    <div class="tags"><span class="tag">Python</span><span class="tag">Pygame</span></div>
-    <div class="project-actions"><button class="small launch" data-game="catch">Play Catch the Ball ↗</button></div>
-   </article>
-   <article class="project" data-category="game python">
-    <div class="project-icon">🔢</div><h3>Calculator</h3>
-    <p>Graphical calculator project exploring arithmetic, input handling, and interface design.</p>
-    <div class="tags"><span class="tag">Python</span><span class="tag">Pygame</span></div>
-    <div class="project-actions"><button class="small launch" data-game="calculator">Open Calculator ↗</button></div>
-   </article>
-   <article class="project" data-category="web">
-    <div class="project-icon">💻</div><h3>Developer Portfolio</h3>
-    <p>An interactive website presenting projects, skills, and playable browser demonstrations.</p>
-    <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
-    <div class="project-actions"><button class="small" onclick="toast('You are already exploring the portfolio!')">Currently viewing</button></div>
-   </article>
-  </div>
- </div>
+<h2>Projects</h2>
+<div class="grid">
+
+<div class="panel project">
+<h3>01 — MathQuest</h3>
+<p class="muted">
+An educational maths game with multiple grade levels,
+difficulty levels and a streak-based challenge.
+</p>
+<span class="tag">Python</span><span class="tag">Pygame</span>
+<button onclick="openDemo('math')">Try Browser Demo</button>
+</div>
+
+<div class="panel project">
+<h3>02 — Chess</h3>
+<p class="muted">
+A custom chess project exploring chess rules, move validation,
+board interfaces and gameplay.
+</p>
+<span class="tag">Python</span><span class="tag">Chess</span>
+<button onclick="openDemo('chess')">Play Chess</button>
+</div>
+
+<div class="panel project">
+<h3>03 — Flappy Bird</h3>
+<p class="muted">
+An arcade-style game with obstacle avoidance,
+score tracking and responsive controls.
+</p>
+<span class="tag">Python</span><span class="tag">Pygame</span>
+<button onclick="openDemo('flappy')">Play Flappy Bird</button>
+</div>
+
+<div class="panel project">
+<h3>04 — Catch the Ball</h3>
+<p class="muted">
+Catch falling objects using a moving paddle
+and aim to improve your score.
+</p>
+<span class="tag">Python</span><span class="tag">Pygame</span>
+<button onclick="openDemo('catch')">Play Catch the Ball</button>
+</div>
+
+<div class="panel project">
+<h3>05 — Calculator</h3>
+<p class="muted">
+A calculator implementing arithmetic operations
+and a graphical interface.
+</p>
+<span class="tag">Python</span><span class="tag">Pygame</span>
+<button onclick="openDemo('calc')">Open Calculator</button>
+</div>
+
+<div class="panel project">
+<h3>06 — QuizSprint</h3>
+<p class="muted">
+A web-based educational platform for students and teachers
+with quizzes, classrooms, points and leaderboards.
+</p>
+<span class="tag">HTML</span><span class="tag">CSS</span>
+<span class="tag">JavaScript</span>
+<button onclick="window.open('https://milo-code-ui.github.io/QuizSprint-/','_blank')">
+Visit QuizSprint
+</button>
+</div>
+
+<div class="panel project">
+<h3>07 — Portfolio</h3>
+<p class="muted">
+An interactive project showcase with games,
+a chessboard and responsive interface.
+</p>
+<span class="tag">HTML</span><span class="tag">CSS</span>
+<span class="tag">JavaScript</span>
+<button onclick="toast('You are currently viewing this portfolio!')">
+View Portfolio
+</button>
+</div>
+
+</div>
 </section>
 
 <section id="play">
- <div class="container">
-  <div class="heading">
-   <div class="eyebrow">04 / INTERACTIVE PLAYGROUND</div>
-   <h2>Play the projects</h2>
-   <p>Every demo runs directly in your browser. No account required.</p>
-  </div>
-  <div class="playarea">
-   <div class="tabs" id="gameTabs">
-    <button class="active" data-tab="math">🧮 MathQuest</button>
-    <button data-tab="quiz">📚 QuizSprint</button>
-    <button data-tab="chess">♟️ Chess</button>
-    <button data-tab="flappy">🐦 Flappy Bird</button>
-    <button data-tab="catch">🏀 Catch the Ball</button>
-    <button data-tab="calculator">🔢 Calculator</button>
-   </div>
+<h2>Interactive Playground 🎮</h2>
+<p class="muted">Select a project to open its demo.</p>
 
-   <!-- MATHQUEST -->
-   <div class="game active" id="math">
-    <h3>MathQuest</h3><p class="muted">Choose your challenge and solve the questions.</p>
-    <div class="controls">
-     <label>Grade <select id="mathGrade"></select></label>
-     <label>Difficulty <select id="mathDifficulty">
-      <option value="1">Easy</option><option value="2">Medium</option>
-      <option value="3">Hard</option><option value="4">Expert</option>
-      <option value="5">Challenge</option>
-     </select></label>
-     <label>Round <select id="mathDuration"><option>30</option><option selected>60</option><option>90</option></select> sec</label>
-    </div>
-    <div id="mathQuestion">Press Start to begin.</div>
-    <input id="mathAnswer" type="number" placeholder="Your answer">
-    <div class="controls">
-     <button class="control" id="mathStart">Start / Restart</button>
-     <button class="control alt" id="mathSubmit">Submit answer</button>
-    </div>
-    <div class="result" id="mathStatus">Score: 0 · Streak: 0</div>
-    <p class="muted" id="mathTimer">Time: 60 seconds</p>
-   </div>
+<div id="demo-math" class="panel demo">
+<h3>MathQuest — Browser Demo</h3>
+<div class="controls">
+<select id="mathLevel">
+<option value="1">Level 1</option>
+<option value="2">Level 2</option>
+<option value="3">Level 3</option>
+<option value="4">Level 4</option>
+<option value="5">Level 5</option>
+</select>
+<button onclick="mathNew()">New Question</button>
+</div>
+<div id="mathQuestion" class="status">Press New Question.</div>
+<input id="mathAnswer" type="number" placeholder="Your answer">
+<button onclick="mathCheck()">Submit</button>
+<div id="mathResult" class="status"></div>
+<div>Score: <b id="mathScore">0</b></div>
+</div>
 
-   <!-- QUIZSPRINT -->
-   <div class="game" id="quiz">
-    <h3>QuizSprint</h3><p class="muted">A sample student quiz experience.</p>
-    <div class="controls">
-     <label>Subject <select id="quizSubject">
-      <option>Mathematics</option><option>Science</option>
-      <option>English</option><option>Computer Science</option>
-     </select></label>
-     <label>Grade <select id="quizGrade"></select></label>
-    </div>
-    <div id="quizQuestion">Start a quiz to begin.</div>
-    <div class="quiz-options" id="quizOptions"></div>
-    <div class="controls"><button class="control" id="quizStart">Start quiz</button><button class="control alt" id="quizNext" disabled>Next question</button></div>
-    <div class="result" id="quizStatus">Score: 0</div>
-    <h4 style="margin-top:22px">🏆 Local leaderboard</h4>
-    <ol id="leaderboard" style="padding-left:22px;color:var(--muted)"></ol>
-    <p class="muted">Demo scores are saved in this browser only. This is not connected to the live QuizSprint database.</p>
-   </div>
+<div id="demo-chess" class="panel demo">
+<h3>Chess</h3>
+<div class="chess-layout">
+<div class="board-wrap">
+<div id="board" class="board"></div>
+</div>
+<div>
+<div class="status" id="chessStatus">Loading chess...</div>
+<div class="controls">
+<button onclick="chessUndo()">Undo</button>
+<button onclick="chessFlip()">Flip</button>
+<button onclick="chessReset()">Reset</button>
+</div>
+<h3>Move History</h3>
+<div id="chessHistory" class="history"></div>
+</div>
+</div>
+<p class="muted">
+Select a piece, then a highlighted square. Legal moves are highlighted.
+</p>
+</div>
 
-   <!-- CHESS -->
-   <div class="game" id="chess">
-    <h3>Chess</h3><p class="muted">Two-player chess · White moves first · Select a piece, then its destination.</p>
-    <div class="chess-layout">
-     <div>
-      <div id="chessStatus" class="result">White to move</div>
-      <div id="chessBoard"></div>
-      <div class="controls">
-       <button class="control" id="chessReset">New game</button>
-       <button class="control alt" id="chessUndo">Undo</button>
-       <button class="control alt" id="chessFlip">Flip board</button>
-      </div>
-     </div>
-     <div><h4>Move history</h4><div id="moveHistory">No moves yet</div></div>
-    </div>
-    <p class="muted">Legal moves, check, checkmate, stalemate, castling, en passant, and automatic queen promotion are handled by chess.js.</p>
-   </div>
+<div id="demo-flappy" class="panel demo">
+<h3>Flappy Bird</h3>
+<canvas id="flappyCanvas" width="400" height="500"></canvas>
+<div class="game-info">
+<div id="flappyScore">Score: 0</div>
+<div id="flappyStatus">Press Space or click to start.</div>
+<button onclick="flappyReset()">Restart</button>
+</div>
+</div>
 
-   <!-- FLAPPY -->
-   <div class="game" id="flappy">
-    <h3>Flappy Bird</h3><p class="muted">Press Space, click, or tap to flap.</p>
-    <canvas id="flappyCanvas" width="420" height="500"></canvas>
-    <div class="controls"><button class="control" id="flappyStart">Start / Restart</button></div>
-    <div class="result" id="flappyStatus">Ready to play · Best: 0</div>
-   </div>
+<div id="demo-catch" class="panel demo">
+<h3>Catch the Ball</h3>
+<canvas id="catchCanvas" width="400" height="500"></canvas>
+<div class="game-info">
+<div id="catchScore">Score: 0</div>
+<div id="catchStatus">Use ← → or buttons.</div>
+<button onclick="catchReset()">Restart</button>
+<div class="controls" style="justify-content:center">
+<button onpointerdown="catchMove(-1)">←</button>
+<button onpointerdown="catchMove(1)">→</button>
+</div>
+</div>
+</div>
 
-   <!-- CATCH -->
-   <div class="game" id="catch">
-    <h3>Catch the Ball</h3><p class="muted">Move the paddle with arrows, mouse, or touch. Catch the falling balls!</p>
-    <canvas id="catchCanvas" width="500" height="310"></canvas>
-    <div class="controls"><button class="control" id="catchStart">Start / Restart</button>
-     <button class="control alt" id="leftBtn">← Left</button>
-     <button class="control alt" id="rightBtn">Right →</button></div>
-    <div class="result" id="catchStatus">Ready · Best: 0</div>
-   </div>
+<div id="demo-calc" class="panel demo">
+<h3>Calculator</h3>
+<div class="calc">
+<div id="calcDisplay" class="calc-display">0</div>
+<button onclick="calcClear()">C</button>
+<button onclick="calcBack()">⌫</button>
+<button onclick="calcAdd('/')">÷</button>
+<button onclick="calcAdd('*')">×</button>
+<button onclick="calcAdd('7')">7</button>
+<button onclick="calcAdd('8')">8</button>
+<button onclick="calcAdd('9')">9</button>
+<button onclick="calcAdd('-')">−</button>
+<button onclick="calcAdd('4')">4</button>
+<button onclick="calcAdd('5')">5</button>
+<button onclick="calcAdd('6')">6</button>
+<button onclick="calcAdd('+')">+</button>
+<button onclick="calcAdd('1')">1</button>
+<button onclick="calcAdd('2')">2</button>
+<button onclick="calcAdd('3')">3</button>
+<button onclick="calcAdd('(')">(</button>
+<button onclick="calcAdd('0')">0</button>
+<button onclick="calcAdd('.')">.</button>
+<button onclick="calcAdd(')')">)</button>
+<button onclick="calcEquals()">=</button>
+</div>
+</div>
 
-   <!-- CALCULATOR -->
-   <div class="game" id="calculator">
-    <h3>Calculator</h3><p class="muted">Keyboard and button input supported.</p>
-    <div class="calculator">
-     <div id="calcDisplay">0</div>
-     <div class="calcgrid">
-      <button data-calc="clear">AC</button><button data-calc="back">⌫</button><button data-calc="(">(</button><button data-calc=")">)</button>
-      <button data-calc="7">7</button><button data-calc="8">8</button><button data-calc="9">9</button><button data-calc="/">÷</button>
-      <button data-calc="4">4</button><button data-calc="5">5</button><button data-calc="6">6</button><button data-calc="*">×</button>
-      <button data-calc="1">1</button><button data-calc="2">2</button><button data-calc="3">3</button><button data-calc="-">−</button>
-      <button data-calc="0">0</button><button data-calc=".">.</button><button data-calc="=">=</button><button data-calc="+">+</button>
-     </div>
-    </div>
-    <div class="result" id="calcStatus"></div>
-   </div>
-  </div>
- </div>
 </section>
 </main>
 
-<footer>© 2026 Minh Long · Developer Portfolio · Built with HTML, CSS & JavaScript</footer>
-<div id="toast"></div>
+<footer>
+<p>Built as a personal learning and project showcase.</p>
+<p>No personal contact details are displayed.</p>
+</footer>
+
+<div id="toast" class="toast"></div>
 
 <script>
-// ---------------- GENERAL UI ----------------
-const $ = id => document.getElementById(id);
+
+/* GENERAL */
+
 function toast(message){
- const el=$("toast");el.textContent=message;el.classList.add("show");
- clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),2200);
+  const t=document.getElementById("toast");
+  t.textContent=message;
+  t.style.display="block";
+  clearTimeout(window.toastTimer);
+  window.toastTimer=setTimeout(()=>t.style.display="none",2500);
 }
-$("themeBtn").onclick=()=>{
- document.body.classList.toggle("light");
- const light=document.body.classList.contains("light");
- $("themeBtn").textContent=light?"🌙":"☀️";
- localStorage.setItem("portfolioTheme",light?"light":"dark");
-};
+
+function toggleTheme(){
+  document.body.classList.toggle("light");
+  localStorage.setItem("portfolioTheme",
+    document.body.classList.contains("light")?"light":"dark");
+}
+
 if(localStorage.getItem("portfolioTheme")==="light"){
- document.body.classList.add("light");$("themeBtn").textContent="🌙";
-}
-let soundOn=true;
-$("soundBtn").onclick=()=>{
- soundOn=!soundOn;$("soundBtn").textContent=soundOn?"🔊":"🔇";
- toast(soundOn?"Sound enabled":"Sound muted");
-};
-function beep(freq=500){
- if(!soundOn)return;
- try{
-  const ctx=new (window.AudioContext||window.webkitAudioContext)();
-  const osc=ctx.createOscillator(),gain=ctx.createGain();
-  osc.frequency.value=freq;gain.gain.value=.045;
-  osc.connect(gain);gain.connect(ctx.destination);
-  osc.start();osc.stop(ctx.currentTime+.09);
-  osc.onended=()=>ctx.close();
- }catch(e){}
+  document.body.classList.add("light");
 }
 
-// ---------------- PROJECT SEARCH & FILTER ----------------
-let currentFilter="all";
-function filterProjects(){
- const term=$("projectSearch").value.toLowerCase();
- document.querySelectorAll(".project").forEach(card=>{
-  const categories=card.dataset.category;
-  const matchesCategory=currentFilter==="all"||categories.includes(currentFilter);
-  const matchesText=card.textContent.toLowerCase().includes(term);
-  card.style.display=matchesCategory&&matchesText?"flex":"none";
- });
+function openDemo(name){
+  document.querySelectorAll(".demo").forEach(d=>d.classList.remove("active"));
+  document.getElementById("demo-"+name).classList.add("active");
+  document.getElementById("play").scrollIntoView({behavior:"smooth"});
+  if(name==="chess")renderChess();
+  if(name==="flappy")drawFlappy();
+  if(name==="catch")drawCatch();
 }
-$("projectSearch").addEventListener("input",filterProjects);
-document.querySelectorAll(".filter").forEach(btn=>{
- btn.onclick=()=>{
-  document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
-  btn.classList.add("active");currentFilter=btn.dataset.filter;filterProjects();
- };
-});
 
-// ---------------- GAME NAVIGATION ----------------
-function openGame(name){
- document.querySelectorAll(".game").forEach(g=>g.classList.remove("active"));
- document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
- $(name).classList.add("active");
- const tab=document.querySelector(`[data-tab="${name}"]`);
- if(tab)tab.classList.add("active");
- $("play").scrollIntoView({behavior:"smooth"});
-}
-document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>openGame(b.dataset.tab));
-document.querySelectorAll(".launch").forEach(b=>b.onclick=()=>openGame(b.dataset.game));
+/* MATH */
 
-// ---------------- MATHQUEST ----------------
-for(let i=1;i<=12;i++){
- $("mathGrade").add(new Option("Grade "+i,i));
- $("quizGrade").add(new Option("Grade "+i,i));
-}
-let mathAnswer=0,mathScore=0,streak=0,mathTime=60,mathRunning=false,mathInterval=null;
-function makeMathQuestion(){
- const grade=Number($("mathGrade").value),difficulty=Number($("mathDifficulty").value);
- let max=Math.max(10,grade*5)*difficulty;
- let a=Math.floor(Math.random()*max)+1,b=Math.floor(Math.random()*max)+1;
- let op=["+","-","×"][Math.floor(Math.random()*3)];
- if(grade>=4&&difficulty>=3)op=["+","-","×","÷"][Math.floor(Math.random()*4)];
- if(op==="÷"){a=b*(Math.floor(Math.random()*10)+1);}
- if(op==="+")mathAnswer=a+b;
- if(op==="-")mathAnswer=a-b;
- if(op==="×")mathAnswer=a*b;
- if(op==="÷")mathAnswer=a/b;
- $("mathQuestion").textContent=`${a} ${op} ${b} = ?`;
- $("mathAnswer").value="";
-}
-function endMath(){
- mathRunning=false;clearInterval(mathInterval);
- $("mathQuestion").textContent="Round complete!";
- $("mathStatus").textContent=`Final score: ${mathScore} · Best streak: ${streak}`;
- toast("MathQuest round finished!");
-}
-$("mathStart").onclick=()=>{
- clearInterval(mathInterval);mathScore=0;streak=0;mathTime=Number($("mathDuration").value);
- mathRunning=true;$("mathStatus").textContent="Score: 0 · Streak: 0";
- $("mathTimer").textContent="Time: "+mathTime+" seconds";makeMathQuestion();
- mathInterval=setInterval(()=>{
-  mathTime--;$("mathTimer").textContent="Time: "+mathTime+" seconds";
-  if(mathTime<=0)endMath();
- },1000);
-};
-function answerMath(){
- if(!mathRunning||$("mathAnswer").value==="")return;
- if(Math.abs(Number($("mathAnswer").value)-mathAnswer)<.000001){
-  mathScore++;streak++;beep(700);
-  $("mathStatus").textContent=`Correct! Score: ${mathScore} · Streak: ${streak}`;
- }else{
-  streak=0;beep(180);
-  $("mathStatus").textContent=`Incorrect · Answer: ${mathAnswer} · Score: ${mathScore}`;
- }
- makeMathQuestion();
-}
-$("mathSubmit").onclick=answerMath;
-$("mathAnswer").addEventListener("keydown",e=>{if(e.key==="Enter")answerMath()});
+let mathAnswer=0,mathScore=0;
 
-// ---------------- QUIZSPRINT ----------------
-const quizBank={
- Mathematics:[
-  {q:"What is 12 × 8?",o:["84","96","108","88"],a:1},
-  {q:"What is the square root of 144?",o:["10","11","12","14"],a:2},
-  {q:"What is 25% of 200?",o:["25","40","50","75"],a:2},
-  {q:"Solve: 7 + 9 × 2",o:["32","25","23","18"],a:2},
-  {q:"Which number is prime?",o:["21","27","29","33"],a:2}
- ],
- Science:[
-  {q:"Which planet is known as the Red Planet?",o:["Venus","Mars","Jupiter","Mercury"],a:1},
-  {q:"What gas do plants absorb?",o:["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],a:2},
-  {q:"What is H₂O?",o:["Salt","Water","Oxygen","Hydrogen"],a:1},
-  {q:"Which organ pumps blood?",o:["Lungs","Brain","Heart","Liver"],a:2}
- ],
- English:[
-  {q:"Which is a noun?",o:["Quickly","Beautiful","Happiness","Run"],a:2},
-  {q:"Choose the correct spelling.",o:["Necessary","Neccessary","Necesary","Necessery"],a:0},
-  {q:"What is the opposite of ancient?",o:["Old","Modern","Historic","Past"],a:1}
- ],
- "Computer Science":[
-  {q:"What does HTML stand for?",o:["HyperText Markup Language","HighText Machine Language","Home Tool Markup Language","Hyperlink Text Mode Language"],a:0},
-  {q:"Which is a programming language?",o:["CSS","HTTP","Python","JPEG"],a:2},
-  {q:"What does CSS style?",o:["Databases","Web pages","Servers","Networks"],a:1},
-  {q:"Which data type represents true or false?",o:["String","Boolean","Integer","Array"],a:1}
- ]
-};
-let quizQuestions=[],quizIndex=0,quizScore=0,quizLocked=false;
-function renderLeaderboard(){
- const scores=JSON.parse(localStorage.getItem("qsDemoScores")||"[]");
- $("leaderboard").innerHTML="";
- if(!scores.length){$("leaderboard").innerHTML="<li>No scores yet — play a quiz!</li>";return;}
- scores.slice(0,5).forEach(s=>{
-  const li=document.createElement("li");
-  li.textContent=`${s.subject}: ${s.score}/${s.total}`;
-  $("leaderboard").appendChild(li);
- });
-}
-function showQuizQuestion(){
- quizLocked=false;$("quizNext").disabled=true;
- const q=quizQuestions[quizIndex];
- $("quizQuestion").textContent=`Question ${quizIndex+1}/${quizQuestions.length}: ${q.q}`;
- $("quizOptions").innerHTML="";
- q.o.forEach((option,i)=>{
-  const b=document.createElement("button");b.textContent=option;
-  b.onclick=()=>{
-   if(quizLocked)return;quizLocked=true;
-   if(i===q.a){quizScore++;b.style.borderColor="var(--good)";beep(700);}
-   else{b.style.borderColor="var(--bad)";$("quizOptions").children[q.a].style.borderColor="var(--good)";beep(180);}
-   $("quizStatus").textContent=`Score: ${quizScore}/${quizQuestions.length}`;
-   $("quizNext").disabled=false;
-  };
-  $("quizOptions").appendChild(b);
- });
-}
-$("quizStart").onclick=()=>{
- const subject=$("quizSubject").value;
- quizQuestions=[...quizBank[subject]].sort(()=>Math.random()-.5).slice(0,5);
- quizIndex=0;quizScore=0;
- $("quizStatus").textContent="Score: 0";showQuizQuestion();
-};
-$("quizNext").onclick=()=>{
- if(!quizLocked)return;
- quizIndex++;
- if(quizIndex>=quizQuestions.length){
-  $("quizQuestion").textContent=`Quiz complete! ${quizScore}/${quizQuestions.length}`;
-  $("quizOptions").innerHTML="";$("quizNext").disabled=true;
-  const scores=JSON.parse(localStorage.getItem("qsDemoScores")||"[]");
-  scores.push({subject:$("quizSubject").value,score:quizScore,total:quizQuestions.length});
-  scores.sort((a,b)=>b.score-a.score);
-  localStorage.setItem("qsDemoScores",JSON.stringify(scores.slice(0,10)));
-  renderLeaderboard();toast("Quiz complete!");
- }else showQuizQuestion();
-};
-renderLeaderboard();
+function mathNew(){
+  const level=+document.getElementById("mathLevel").value;
+  const max=level*10;
+  let a=Math.floor(Math.random()*max)+1;
+  let b=Math.floor(Math.random()*max)+1;
+  let op=["+","-","×"][Math.floor(Math.random()*3)];
 
-// ---------------- CHESS ----------------
-let chess=null,selectedSquare=null,legalTargets=[],flipped=false;
-const unicodePieces={
- wk:"♔",wq:"♕",wr:"♖",wb:"♗",wn:"♘",wp:"♙",
- bk:"♚",bq:"♛",br:"♜",bb:"♝",bn:"♞",bp:"♟"
-};
-function newChess(){chess=new Chess();selectedSquare=null;legalTargets=[];renderChess();}
-function renderChess(){
- const board=$("chessBoard");board.innerHTML="";
- const matrix=chess.board();
- const files=flipped?["h","g","f","e","d","c","b","a"]:["a","b","c","d","e","f","g","h"];
- const ranks=flipped?[0,1,2,3,4,5,6,7]:[7,6,5,4,3,2,1,0];
- ranks.forEach(r=>files.forEach((file,c)=>{
-  const rank=r+1,square=file+rank;
-  const piece=matrix[r][file.charCodeAt(0)-97];
-  const el=document.createElement("button");
-  el.className="square "+((r+c)%2===0?"light":"dark");
-  if(square===selectedSquare)el.classList.add("selected");
-  if(legalTargets.includes(square))el.classList.add("hint");
-  if(piece)el.textContent=unicodePieces[piece.color+piece.type];
-  el.setAttribute("aria-label",square);
-  el.onclick=()=>selectChessSquare(square);
-  board.appendChild(el);
- }));
- let status=chess.turn()==="w"?"White to move":"Black to move";
- if(chess.in_checkmate())status="Checkmate!";
- else if(chess.in_stalemate())status="Draw by stalemate";
- else if(chess.in_draw())status="Draw";
- else if(chess.in_check())status+=" · Check!";
- $("chessStatus").textContent=status;
- const history=chess.history();
- $("moveHistory").textContent=history.length?history.map((m,i)=>(i%2===0?`${Math.floor(i/2)+1}. `:"")+m).join("  "):"No moves yet";
-}
-function selectChessSquare(square){
- if(chess.game_over())return;
- const piece=chess.get(square);
- if(selectedSquare&&legalTargets.includes(square)){
-  try{chess.move({from:selectedSquare,to:square,promotion:"q"});}catch(e){}
-  selectedSquare=null;legalTargets=[];renderChess();beep(520);return;
- }
- if(piece&&piece.color===chess.turn()){
-  selectedSquare=square;
-  legalTargets=chess.moves({square,verbose:true}).map(m=>m.to);
- }else{selectedSquare=null;legalTargets=[];}
- renderChess();
-}
-$("chessReset").onclick=newChess;
-$("chessUndo").onclick=()=>{chess.undo();selectedSquare=null;legalTargets=[];renderChess();};
-$("chessFlip").onclick=()=>{flipped=!flipped;renderChess();};
-if(typeof Chess!=="undefined")newChess();
-else{$("chessStatus").textContent="Chess library could not load. Check your internet connection.";}
+  if(op==="-")mathAnswer=a-b;
+  if(op==="+")mathAnswer=a+b;
+  if(op==="×")mathAnswer=a*b;
 
-// ---------------- FLAPPY BIRD ----------------
-const fc=$("flappyCanvas"),fx=fc.getContext("2d");
-let bird={x:90,y:220,vy:0},pipes=[],flappyState="ready",flappyScore=0,flappyBest=Number(localStorage.getItem("flappyBest")||0);
-let flappyFrame=0;
-function resetFlappy(){
- bird={x:90,y:220,vy:0};pipes=[];flappyScore=0;flappyFrame=0;
- flappyState="playing";pipes.push({x:450,gap:150,passed:false});
- $("flappyStatus").textContent=`Score: 0 · Best: ${flappyBest}`;
+  document.getElementById("mathQuestion").textContent=`${a} ${op} ${b} = ?`;
+  document.getElementById("mathResult").textContent="";
+  document.getElementById("mathAnswer").value="";
 }
-function flap(){
- if(flappyState==="ready"||flappyState==="over")resetFlappy();
- bird.vy=-6.8;beep(580);
-}
-$("flappyStart").onclick=resetFlappy;
-fc.addEventListener("pointerdown",flap);
-document.addEventListener("keydown",e=>{
- if(e.code==="Space"&&$("flappy").classList.contains("active")){
-  e.preventDefault();flap();
- }
-});
-function flappyLoop(){
- fx.clearRect(0,0,fc.width,fc.height);
- const bg=fx.createLinearGradient(0,0,0,500);bg.addColorStop(0,"#192d4a");bg.addColorStop(1,"#304a62");
- fx.fillStyle=bg;fx.fillRect(0,0,420,500);
- fx.fillStyle="#263b53";for(let i=0;i<7;i++)fx.fillRect(i*80,420,45,80);
- if(flappyState==="playing"){
-  flappyFrame++;bird.vy+=.34;bird.y+=bird.vy;
-  if(flappyFrame%105===0)pipes.push({x:440,gap:135+Math.random()*100,passed:false});
-  pipes.forEach(p=>{
-   p.x-=2.7;
-   fx.fillStyle="#42c879";
-   fx.fillRect(p.x,0,55,p.gap-75);
-   fx.fillRect(p.x,p.gap+75,55,500);
-   if(!p.passed&&p.x+55<bird.x){p.passed=true;flappyScore++;beep(760);}
-   if(bird.x+14>p.x&&bird.x-14<p.x+55&&(bird.y-12<p.gap-75||bird.y+12>p.gap+75))flappyState="over";
-  });
-  pipes=pipes.filter(p=>p.x>-60);
-  if(bird.y>410||bird.y<0)flappyState="over";
-  if(flappyState==="over"){
-   flappyBest=Math.max(flappyBest,flappyScore);
-   localStorage.setItem("flappyBest",flappyBest);
-   $("flappyStatus").textContent=`Game over · Score: ${flappyScore} · Best: ${flappyBest}`;
-  }else $("flappyStatus").textContent=`Score: ${flappyScore} · Best: ${flappyBest}`;
- }
- fx.fillStyle="#f7d45d";fx.beginPath();fx.arc(bird.x,bird.y,13,0,Math.PI*2);fx.fill();
- fx.fillStyle="#182033";fx.beginPath();fx.arc(bird.x+5,bird.y-4,2,0,Math.PI*2);fx.fill();
- if(flappyState!=="playing"){
-  fx.fillStyle="white";fx.textAlign="center";fx.font="bold 22px Arial";
-  fx.fillText(flappyState==="over"?"GAME OVER":"FLAPPY BIRD",210,200);
-  fx.font="14px Arial";fx.fillText("Tap or press Space to play",210,230);
- }
- requestAnimationFrame(flappyLoop);
-}
-flappyLoop();
 
-// ---------------- CATCH THE BALL ----------------
-const cc=$("catchCanvas"),cx=cc.getContext("2d");
-let paddle={x:210,y:280,w:80,h:12},falling=[],catchScore=0,catchBest=Number(localStorage.getItem("catchBest")||0),catchRunning=false,catchKeys={};
-function startCatch(){
- paddle.x=210;falling=[];catchScore=0;catchRunning=true;
- falling.push({x:100,y:20,r:9,s:3});
- $("catchStatus").textContent="Score: 0 · Best: "+catchBest;
-}
-$("catchStart").onclick=startCatch;
-document.addEventListener("keydown",e=>{catchKeys[e.key]=true;});
-document.addEventListener("keyup",e=>{catchKeys[e.key]=false;});
-function movePaddle(e){
- const rect=cc.getBoundingClientRect();
- paddle.x=(e.clientX-rect.left)*cc.width/rect.width-paddle.w/2;
-}
-cc.addEventListener("pointermove",movePaddle);
-function catchLoop(){
- cx.clearRect(0,0,500,310);cx.fillStyle="#101c32";cx.fillRect(0,0,500,310);
- if(catchRunning){
-  if(catchKeys.ArrowLeft||catchKeys.a)paddle.x-=6;
-  if(catchKeys.ArrowRight||catchKeys.d)paddle.x+=6;
-  paddle.x=Math.max(0,Math.min(500-paddle.w,paddle.x));
-  if(Math.random()<.018&&falling.length<4)falling.push({x:15+Math.random()*470,y:0,r:9,s:2+Math.random()*2});
-  falling.forEach(b=>{
-   b.y+=b.s;
-   if(b.y+b.r>=paddle.y&&b.y-b.r<=paddle.y+paddle.h&&b.x>=paddle.x&&b.x<=paddle.x+paddle.w){
-    b.caught=true;catchScore++;beep(650);
-    $("catchStatus").textContent=`Score: ${catchScore} · Best: ${catchBest}`;
-   }
-   if(b.y>310&&!b.caught)catchRunning=false;
-  });
-  falling=falling.filter(b=>b.y<320&&!b.caught);
-  if(!catchRunning){
-   catchBest=Math.max(catchBest,catchScore);
-   localStorage.setItem("catchBest",catchBest);
-   $("catchStatus").textContent=`Game over · Score: ${catchScore} · Best: ${catchBest}`;
+function mathCheck(){
+  const v=document.getElementById("mathAnswer").value;
+  if(v==="")return;
+
+  if(Number(v)===mathAnswer){
+    mathScore++;
+    document.getElementById("mathResult").textContent="Correct! 🎉";
+  }else{
+    document.getElementById("mathResult").textContent="Incorrect. Try again!";
   }
- }
- cx.fillStyle="#927cff";cx.fillRect(paddle.x,paddle.y,paddle.w,paddle.h);
- falling.forEach(b=>{cx.fillStyle="#35dec9";cx.beginPath();cx.arc(b.x,b.y,b.r,0,Math.PI*2);cx.fill();});
- if(!catchRunning){
-  cx.fillStyle="white";cx.textAlign="center";cx.font="bold 20px Arial";
-  cx.fillText("CATCH THE BALL",250,135);
-  cx.font="14px Arial";cx.fillText("Press Start to play",250,160);
- }
- requestAnimationFrame(catchLoop);
-}
-function holdMove(direction){
- paddle.x+=direction*25;paddle.x=Math.max(0,Math.min(500-paddle.w,paddle.x));
-}
-$("leftBtn").onpointerdown=()=>holdMove(-1);
-$("rightBtn").onpointerdown=()=>holdMove(1);
-catchLoop();
 
-// ---------------- CALCULATOR ----------------
-let calcExpression="";
-function updateCalc(){$("calcDisplay").textContent=calcExpression||"0";}
-function calculateExpression(input){
- // Small recursive-descent parser: no eval() or Function().
- let pos=0;
- function spaces(){while(input[pos]===" ")pos++;}
- function primary(){
-  spaces();
-  if(input[pos]==="("){pos++;let x=expression();spaces();if(input[pos++]!==")")throw Error();return x;}
-  if(input[pos]==="-"){pos++;return -primary();}
-  let start=pos;
-  while(/[0-9.]/.test(input[pos]||"")&&pos<input.length)pos++;
-  if(start===pos)throw Error();
-  const n=Number(input.slice(start,pos));if(!Number.isFinite(n))throw Error();return n;
- }
- function term(){
-  let x=primary();
-  while(true){spaces();let op=input[pos];if(op!=="*"&&op!=="/")break;pos++;let y=primary();x=op==="*"?x*y:x/y;}
-  return x;
- }
- function expression(){
-  let x=term();
-  while(true){spaces();let op=input[pos];if(op!=="+"&&op!=="-")break;pos++;let y=term();x=op==="+"?x+y:x-y;}
-  return x;
- }
- const value=expression();spaces();if(pos!==input.length||!Number.isFinite(value))throw Error();return value;
+  document.getElementById("mathScore").textContent=mathScore;
 }
-function calcAction(v){
- if(v==="clear"){calcExpression="";$("calcStatus").textContent="";updateCalc();return;}
- if(v==="back"){calcExpression=calcExpression.slice(0,-1);updateCalc();return;}
- if(v==="="){
-  try{calcExpression=String(calculateExpression(calcExpression));$("calcStatus").textContent="Calculated";}
-  catch(e){$("calcStatus").textContent="Invalid expression";}
-  updateCalc();return;
- }
- if(/[0-9.+\-*/()]/.test(v))calcExpression+=v;
- updateCalc();
+
+/* CHESS */
+
+let chessGame=null;
+let selectedSquare=null;
+let legalTargets=[];
+let chessFlipped=false;
+
+const files=["a","b","c","d","e","f","g","h"];
+const ranks=[8,7,6,5,4,3,2,1];
+
+const pieceUnicode={
+  w:{k:"♔",q:"♕",r:"♖",b:"♗",n:"♘",p:"♙"},
+  b:{k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"}
+};
+
+function initChess(){
+  if(typeof Chess==="undefined"){
+    document.getElementById("chessStatus").textContent=
+      "Chess library could not load. Check your internet connection.";
+    return;
+  }
+  chessGame=new Chess();
+  renderChess();
 }
-document.querySelectorAll("[data-calc]").forEach(b=>b.onclick=()=>calcAction(b.dataset.calc));
+
+function renderChess(){
+  if(!chessGame)return;
+
+  const boardEl=document.getElementById("board");
+  boardEl.innerHTML="";
+
+  const fileOrder=chessFlipped?[...files].reverse():files;
+  const rankOrder=chessFlipped?[...ranks].reverse():ranks;
+
+  for(let row=0;row<8;row++){
+    for(let col=0;col<8;col++){
+
+      const file=fileOrder[col];
+      const rank=rankOrder[row];
+      const squareName=file+rank;
+      const square=document.createElement("div");
+
+      const isLight=(files.indexOf(file)+rank)%2===1;
+      square.className="square "+(isLight?"light-square":"dark-square");
+
+      if(selectedSquare===squareName){
+        square.classList.add("selected");
+      }
+
+      if(legalTargets.includes(squareName)){
+        const targetPiece=chessGame.get(squareName);
+        square.classList.add(targetPiece?"capture-target":"move-target");
+      }
+
+      const piece=chessGame.get(squareName);
+
+      if(piece){
+        const span=document.createElement("span");
+        span.className="piece "+(piece.color==="w"?"white-piece":"black-piece");
+        span.textContent=pieceUnicode[piece.color][piece.type];
+        square.appendChild(span);
+      }
+
+      if(row===7){
+        const label=document.createElement("span");
+        label.className="board-label";
+        label.textContent=file;
+        square.appendChild(label);
+      }
+
+      if(col===0){
+        const label=document.createElement("span");
+        label.className="board-label";
+        label.style.top="2px";
+        label.style.bottom="auto";
+        label.textContent=rank;
+        square.appendChild(label);
+      }
+
+      square.addEventListener("click",()=>chessClick(squareName));
+      boardEl.appendChild(square);
+    }
+  }
+
+  updateChessStatus();
+  updateChessHistory();
+}
+
+function chessClick(square){
+  if(!chessGame||chessGame.game_over())return;
+
+  if(selectedSquare&&legalTargets.includes(square)){
+    const move=chessGame.move({
+      from:selectedSquare,
+      to:square,
+      promotion:"q"
+    });
+
+    if(move){
+      selectedSquare=null;
+      legalTargets=[];
+      renderChess();
+      return;
+    }
+  }
+
+  const piece=chessGame.get(square);
+
+  if(piece&&piece.color===chessGame.turn()){
+    selectedSquare=square;
+    legalTargets=chessGame.moves({
+      square:square,
+      verbose:true
+    }).map(m=>m.to);
+  }else{
+    selectedSquare=null;
+    legalTargets=[];
+  }
+
+  renderChess();
+}
+
+function updateChessStatus(){
+  let status="";
+
+  if(chessGame.in_checkmate()){
+    status="Checkmate! "+(chessGame.turn()==="w"?"Black":"White")+" wins.";
+  }else if(chessGame.in_stalemate()){
+    status="Stalemate!";
+  }else if(chessGame.in_draw()){
+    status="Draw!";
+  }else{
+    status=(chessGame.turn()==="w"?"White":"Black")+" to move";
+    if(chessGame.in_check())status+=" — Check!";
+  }
+
+  document.getElementById("chessStatus").textContent=status;
+}
+
+function updateChessHistory(){
+  const history=chessGame.history();
+  let html="";
+
+  for(let i=0;i<history.length;i+=2){
+    html+=`<div>${Math.floor(i/2)+1}. ${history[i]||""} ${history[i+1]||""}</div>`;
+  }
+
+  document.getElementById("chessHistory").innerHTML=html||"No moves yet";
+}
+
+function chessUndo(){
+  if(!chessGame)return;
+  chessGame.undo();
+  selectedSquare=null;
+  legalTargets=[];
+  renderChess();
+}
+
+function chessFlip(){
+  chessFlipped=!chessFlipped;
+  renderChess();
+}
+
+function chessReset(){
+  if(!chessGame)return;
+  chessGame.reset();
+  selectedSquare=null;
+  legalTargets=[];
+  renderChess();
+}
+
+/* FLAPPY BIRD */
+
+const fCanvas=document.getElementById("flappyCanvas");
+const fCtx=fCanvas.getContext("2d");
+
+let bird={x:80,y:220,v:0};
+let pipes=[];
+let fScore=0;
+let fRunning=false;
+let fOver=false;
+let fFrame=null;
+
+function flappyReset(){
+  cancelAnimationFrame(fFrame);
+  bird={x:80,y:220,v:0};
+  pipes=[];
+  fScore=0;
+  fRunning=false;
+  fOver=false;
+  document.getElementById("flappyStatus").textContent="Click or press Space to fly.";
+  drawFlappy();
+}
+
+function flap(){
+  if(fOver)flappyReset();
+
+  if(!fRunning){
+    fRunning=true;
+    pipes=[{x:400,top:120,gap:155}];
+    fLoop();
+  }
+
+  bird.v=-7;
+}
+
+function drawFlappy(){
+  fCtx.clearRect(0,0,400,500);
+  fCtx.fillStyle="#172b45";
+  fCtx.fillRect(0,0,400,500);
+
+  fCtx.fillStyle="#65e4bc";
+  fCtx.fillRect(0,470,400,30);
+
+  fCtx.fillStyle="#ffd166";
+  fCtx.beginPath();
+  fCtx.arc(bird.x,bird.y,14,0,Math.PI*2);
+  fCtx.fill();
+
+  fCtx.fillStyle="#fff";
+  fCtx.fillRect(bird.x+4,bird.y-5,5,5);
+
+  fCtx.fillStyle="#f77f00";
+  fCtx.fillRect(bird.x+10,bird.y,10,5);
+
+  pipes.forEach(p=>{
+    fCtx.fillStyle="#65e4bc";
+    fCtx.fillRect(p.x,0,45,p.top);
+    fCtx.fillRect(p.x,p.top+p.gap,45,470-p.top-p.gap);
+  });
+}
+
+function fLoop(){
+  if(!fRunning)return;
+
+  bird.v+=.35;
+  bird.y+=bird.v;
+
+  pipes.forEach(p=>p.x-=2);
+
+  if(pipes.length&&pipes[pipes.length-1].x<220){
+    pipes.push({x:400,top:80+Math.random()*220,gap:155});
+  }
+
+  pipes=pipes.filter(p=>p.x>-50);
+
+  for(let p of pipes){
+    if(bird.x+14>p.x&&bird.x-14<p.x+45){
+      if(bird.y-14<p.top||bird.y+14>p.top+p.gap){
+        fEnd();
+        return;
+      }
+    }
+
+    if(!p.passed&&p.x+45<bird.x){
+      p.passed=true;
+      fScore++;
+    }
+  }
+
+  if(bird.y<0||bird.y>470){
+    fEnd();
+    return;
+  }
+
+  drawFlappy();
+
+  document.getElementById("flappyScore").textContent="Score: "+fScore;
+  fFrame=requestAnimationFrame(fLoop);
+}
+
+function fEnd(){
+  fRunning=false;
+  fOver=true;
+  cancelAnimationFrame(fFrame);
+
+  document.getElementById("flappyStatus").textContent="Game Over!";
+
+  const best=+localStorage.getItem("flappyBest")||0;
+  if(fScore>best)localStorage.setItem("flappyBest",fScore);
+
+  drawFlappy();
+}
+
+fCanvas.addEventListener("pointerdown",flap);
+
 document.addEventListener("keydown",e=>{
- if(!$("calculator").classList.contains("active"))return;
- if(/^[0-9.+\-*/()]$/.test(e.key))calcAction(e.key);
- else if(e.key==="Enter")calcAction("=");
- else if(e.key==="Backspace")calcAction("back");
- else if(e.key==="Escape")calcAction("clear");
+  if(e.code==="Space"&&document.getElementById("demo-flappy").classList.contains("active")){
+    e.preventDefault();
+    flap();
+  }
 });
-updateCalc();
+
+/* CATCH THE BALL */
+
+const cCanvas=document.getElementById("catchCanvas");
+const cCtx=cCanvas.getContext("2d");
+
+let paddle={x:170,y:460,w:70,h:15};
+let ball={x:200,y:0,r:10};
+let cScore=0,cRunning=true,cOver=false,cFrame=null;
+
+function catchReset(){
+  cancelAnimationFrame(cFrame);
+  paddle.x=170;
+  ball={x:Math.random()*380,y:0,r:10};
+  cScore=0;
+  cRunning=true;
+  cOver=false;
+
+  document.getElementById("catchStatus").textContent="Catch the ball!";
+  cLoop();
+}
+
+function catchMove(dir){
+  paddle.x+=dir*30;
+  paddle.x=Math.max(0,Math.min(400-paddle.w,paddle.x));
+  drawCatch();
+}
+
+document.addEventListener("keydown",e=>{
+  if(!document.getElementById("demo-catch").classList.contains("active"))return;
+  if(e.key==="ArrowLeft")catchMove(-1);
+  if(e.key==="ArrowRight")catchMove(1);
+});
+
+cCanvas.addEventListener("pointermove",e=>{
+  const rect=cCanvas.getBoundingClientRect();
+  paddle.x=(e.clientX-rect.left)*(400/rect.width)-paddle.w/2;
+  paddle.x=Math.max(0,Math.min(400-paddle.w,paddle.x));
+  drawCatch();
+});
+
+function drawCatch(){
+  cCtx.clearRect(0,0,400,500);
+  cCtx.fillStyle="#172b45";
+  cCtx.fillRect(0,0,400,500);
+
+  cCtx.fillStyle="#65e4bc";
+  cCtx.fillRect(paddle.x,paddle.y,paddle.w,paddle.h);
+
+  cCtx.fillStyle="#ffd166";
+  cCtx.beginPath();
+  cCtx.arc(ball.x,ball.y,ball.r,0,Math.PI*2);
+  cCtx.fill();
+}
+
+function cLoop(){
+  if(!cRunning)return;
+
+  ball.y+=4;
+
+  if(ball.y+ball.r>=paddle.y&&ball.x>=paddle.x&&ball.x<=paddle.x+paddle.w){
+    cScore++;
+    ball.y=0;
+    ball.x=Math.random()*380;
+  }
+
+  if(ball.y>500){
+    cOver=true;
+    cRunning=false;
+
+    document.getElementById("catchStatus").textContent="Game Over!";
+
+    const best=+localStorage.getItem("catchBest")||0;
+    if(cScore>best)localStorage.setItem("catchBest",cScore);
+
+    drawCatch();
+    return;
+  }
+
+  drawCatch();
+
+  document.getElementById("catchScore").textContent="Score: "+cScore;
+  cFrame=requestAnimationFrame(cLoop);
+}
+
+/* CALCULATOR */
+
+let calcExpression="";
+
+function calcAdd(v){
+  calcExpression+=v;
+  calcDisplay();
+}
+
+function calcClear(){
+  calcExpression="";
+  calcDisplay();
+}
+
+function calcBack(){
+  calcExpression=calcExpression.slice(0,-1);
+  calcDisplay();
+}
+
+function calcDisplay(){
+  document.getElementById("calcDisplay").textContent=calcExpression||"0";
+}
+
+function safeCalculate(expression){
+  let s=expression.replace(/\s/g,"");
+  let i=0;
+
+  function parseExpression(){
+    let v=parseTerm();
+
+    while(s[i]==="+"||s[i]==="-"){
+      let op=s[i++];
+      let b=parseTerm();
+      v=op==="+"?v+b:v-b;
+    }
+    return v;
+  }
+
+  function parseTerm(){
+    let v=parseFactor();
+
+    while(s[i]==="*"||s[i]==="/"){
+      let op=s[i++];
+      let b=parseFactor();
+      v=op==="*"?v*b:v/b;
+    }
+    return v;
+  }
+
+  function parseFactor(){
+    if(s[i]==="-"){
+      i++;
+      return -parseFactor();
+    }
+
+    if(s[i]==="+"){
+      i++;
+      return parseFactor();
+    }
+
+    if(s[i]==="("){
+      i++;
+      let v=parseExpression();
+      if(s[i]!==")")throw Error("Missing )");
+      i++;
+      return v;
+    }
+
+    let start=i;
+    while(/[0-9.]/.test(s[i]||"")&&i<s.length)i++;
+
+    if(start===i)throw Error("Invalid input");
+
+    let v=Number(s.slice(start,i));
+    if(!Number.isFinite(v))throw Error("Invalid number");
+    return v;
+  }
+
+  let result=parseExpression();
+
+  if(i!==s.length)throw Error("Invalid input");
+  if(!Number.isFinite(result))throw Error("Invalid result");
+
+  return result;
+}
+
+function calcEquals(){
+  try{
+    calcExpression=String(safeCalculate(calcExpression));
+  }catch(e){
+    calcExpression="Error";
+  }
+  calcDisplay();
+}
+
+/* INITIALIZE */
+
+initChess();
+flappyReset();
+catchReset();
+
 </script>
 </body>
 </html>
